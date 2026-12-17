@@ -2,167 +2,374 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dois e Além Ofertas | canal grátis no Telegram</title>
-<meta name="description" content="Ofertas e cupons de Shopee e Mercado Livre, com preço e avaliação conferidos antes de postar. Grátis, no Telegram.">
+<meta name="description" content="Ofertas e cupons da Shopee e do Mercado Livre, com nota, vendas e preço conferidos antes de postar. Grátis, no Telegram.">
 <meta property="og:title" content="Dois e Além Ofertas | canal grátis no Telegram">
-<meta property="og:description" content="Ofertas e cupons de Shopee e Mercado Livre, com preço e avaliação conferidos. Grátis, no Telegram.">
+<meta property="og:description" content="Ofertas e cupons da Shopee e do Mercado Livre, conferidos antes de postar. Grátis, no Telegram.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://doisealem.com.br/ofertas/">
+<meta property="og:image" content="https://doisealem.com.br/img/logo-512.jpg">
 <meta name="theme-color" content="#101B3D">
+<link rel="icon" href="/img/logo-192.jpg">
+<link rel="apple-touch-icon" href="/img/logo-192.jpg">
+<link rel="preload" href="/ofertas/fontes/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
 <!--
   Página-ponte do canal Dois e Além Ofertas (endereço: /ofertas/).
   Por que existe: o link direto do Telegram aberto dentro do Instagram/Facebook perde gente
-  no caminho. Aqui a pessoa vê o que o canal entrega e toca num botão que abre o app do Telegram.
+  no caminho. Aqui a pessoa vê como é um post do canal e toca num botão que abre o app do Telegram.
 
   Origem (para medir de onde veio cada membro): ?o=anuncio usa o link de convite "Anúncio Meta".
   Sem ?o, usa o @ público do canal (o bot registra como "sem link de convite").
-  Para uma origem nova: criar um link de convite com nome no Telegram e acrescentar em LINKS abaixo.
-  Sem cookies e sem scripts de terceiros.
+  Para uma origem nova: criar um link de convite com nome no Telegram e acrescentar em LINKS lá embaixo.
+  Sem cookies e sem scripts de terceiros. Fonte Poppins servida daqui mesmo (licença em /ofertas/fontes/OFL.txt).
+  Regras de quem pode mexer em cada parte do site: AGENTS.md na raiz do repositório.
 -->
 <style>
+  @font-face {
+    font-family: "Poppins";
+    src: url("/ofertas/fontes/poppins-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("/ofertas/fontes/poppins-medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+  }
   :root {
-    --azul-escuro: #101B3D;
-    --azul-medio: #243B8F;
-    --ambar: #FFB020;
-    --lilas: #C7D1FE;
+    --noite: #101B3D;      /* fundo, o mesmo azul dos posts do Instagram */
+    --azul: #243B8F;       /* azul médio da marca */
+    --bolha: #1B2B63;      /* bolha da mensagem de exemplo */
+    --ambar: #FFB020;      /* preço e botão: a cor do "vale a pena" */
+    --lilas: #C7D1FE;      /* texto de apoio */
     --branco: #FFFFFF;
+    --titulo: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     min-height: 100vh;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--texto);
+    font-size: 17px;
+    line-height: 1.5;
     color: var(--branco);
-    background: linear-gradient(160deg, var(--azul-medio) 0%, var(--azul-escuro) 60%);
+    background: var(--noite);
+    background-image: radial-gradient(120% 60% at 0% 0%, var(--azul) 0%, rgba(36, 59, 143, 0) 70%);
+    background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
   }
   main {
-    max-width: 460px;
+    max-width: 470px;
     margin: 0 auto;
-    padding: 28px 22px 32px;
+    padding: 26px 22px 140px;   /* espaço pro botão fixo não cobrir o rodapé */
   }
-  .marca {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    color: var(--lilas);
+  a { color: var(--ambar); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--ambar);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
-  .marca b { color: var(--ambar); }
-  h1 {
-    margin: 22px 0 12px;
-    font-size: 28px;
-    line-height: 1.15;
-    font-weight: 800;
-  }
-  h1 span { color: var(--ambar); }
-  .sub {
-    margin: 0 0 22px;
-    font-size: 17px;
-    line-height: 1.45;
-    color: var(--lilas);
-  }
-  ul {
-    list-style: none;
-    margin: 26px 0 0;
-    padding: 0;
-  }
-  li {
+
+  /* Quem somos: o avatar do casal, como aparece no Telegram. */
+  .quem {
     display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .07);
-    font-size: 16px;
-    line-height: 1.4;
+    align-items: center;
+    gap: 14px;
   }
-  li .ic { font-size: 20px; line-height: 1.2; }
+  .quem img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--ambar);
+    flex: none;
+  }
+  .quem p { margin: 0; }
+  .nome {
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .onde { font-size: 15px; color: var(--lilas); }
+
+  h1 {
+    margin: 26px 0 12px;
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: clamp(30px, 8.4vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin: 0 0 24px;
+    color: var(--lilas);
+  }
+
   .entrar {
     display: block;
     width: 100%;
     padding: 18px 20px;
     border-radius: 16px;
     background: var(--ambar);
-    color: var(--azul-escuro);
+    color: var(--noite);
+    font-family: var(--titulo);
+    font-weight: 700;
     font-size: 20px;
-    font-weight: 800;
     text-align: center;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
   }
   .entrar:active { transform: scale(.98); }
   .passo {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     text-align: center;
     font-size: 15px;
     color: var(--lilas);
   }
-  .passo b { color: var(--branco); }
+  .passo b { color: var(--branco); font-weight: 600; }
   .reserva {
-    margin: 18px 0 0;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px dashed rgba(199, 209, 254, .45);
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed rgba(199, 209, 254, .4);
     text-align: center;
     font-size: 15px;
-    line-height: 1.5;
     color: var(--lilas);
   }
-  .reserva.destaque {
-    border-color: var(--ambar);
+  .reserva a { font-weight: 700; }
+  .reserva.destaque { border: 2px solid var(--ambar); color: var(--branco); }
+
+  /* O exemplo: um post de verdade do canal, no formato em que chega no Telegram. */
+  .exemplo { margin: 46px 0 0; }
+  .exemplo h2, .confere h2, .duvidas h2 {
+    margin: 0 0 14px;
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .bolha {
+    position: relative;
+    margin: 0 0 0 4px;
+    padding: 16px 18px 14px;
+    border-radius: 6px 18px 18px 18px;
+    background: var(--bolha);
+    font-size: 16px;
+    line-height: 1.45;
+    animation: chega .45s ease-out .2s both;
+  }
+  .bolha::before {   /* bico do balão */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8px;
+    border-top: 12px solid var(--bolha);
+    border-left: 10px solid transparent;
+  }
+  .bolha p { margin: 0; }
+  .bolha .espaco { height: 10px; }
+  .bolha .preco { color: var(--ambar); font-weight: 700; }
+  .bolha .link { color: #8FB4FF; }
+  .bolha .rodape {
+    margin-top: 8px;
+    text-align: right;
+    font-size: 13px;
+    color: var(--lilas);
+  }
+  .bolha .hora {
+    padding: 1px 6px;
+    border-radius: 6px;
+    outline: 2px solid var(--ambar);
     color: var(--branco);
   }
-  .reserva a, .secundario a {
+  .nota-hora {
+    margin: 10px 4px 0 0;
+    text-align: right;
+    font-size: 14px;
     color: var(--ambar);
-    font-weight: 700;
   }
-  .secundario {
-    margin: 22px 0 0;
+  .legenda-exemplo {
+    margin: 8px 0 0 4px;
+    font-size: 13px;
+    color: var(--lilas);
+  }
+  @keyframes chega {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .confere { margin: 44px 0 0; }
+  .confere dl { margin: 0; }
+  .confere dt {
+    font-family: var(--titulo);
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--ambar);
+  }
+  .confere dd {
+    margin: 2px 0 16px;
+    color: var(--lilas);
+  }
+
+  .passos { margin: 40px 0 0; padding: 0; list-style: none; counter-reset: passo; }
+  .passos li {
+    counter-increment: passo;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  .passos li::before {
+    content: counter(passo);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--ambar);
+    color: var(--ambar);
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 30px;
     text-align: center;
+  }
+  .passos span { padding-top: 4px; }
+  .passos small { display: block; color: var(--lilas); font-size: 15px; }
+
+  .duvidas { margin: 40px 0 0; }
+  details {
+    border-top: 1px solid rgba(199, 209, 254, .2);
+    padding: 14px 0;
+  }
+  details:last-of-type { border-bottom: 1px solid rgba(199, 209, 254, .2); }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--ambar); font-weight: 700; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 8px 0 0; color: var(--lilas); }
+
+  .mais {
+    margin: 30px 0 0;
     font-size: 15px;
-    line-height: 1.9;
+    line-height: 2;
   }
   footer {
-    margin-top: 30px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(199, 209, 254, .2);
+    margin-top: 28px;
     font-size: 13px;
-    line-height: 1.5;
     color: var(--lilas);
+  }
+
+  /* Botão que fica preso embaixo da tela depois que o principal sai de vista. */
+  .fixo {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(16, 27, 61, .94);
+    border-top: 1px solid rgba(199, 209, 254, .18);
+    transform: translateY(110%);
+    transition: transform .25s ease-out;
+  }
+  .fixo.aparece { transform: none; }
+  .fixo .entrar { max-width: 426px; margin: 0 auto; padding: 15px 20px; font-size: 18px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bolha { animation: none; }
+    .fixo { transition: none; }
   }
 </style>
 </head>
 <body>
 <main>
-  <div class="marca">Dois e Além <b>Ofertas</b></div>
+  <header class="quem">
+    <img src="/img/logo-192.jpg" width="64" height="64" alt="Avatar da Dois e Além Ofertas">
+    <div>
+      <p class="nome">Dois e Além Ofertas</p>
+      <p class="onde">Canal grátis no Telegram</p>
+    </div>
+  </header>
 
-  <h1>Ofertas e cupons de <span>Shopee</span> e <span>Mercado Livre</span>, grátis no Telegram</h1>
-  <p class="sub">A gente procura, confere preço e avaliação, e posta no canal. Você só escolhe o que vale a pena.</p>
+  <h1>Ofertas da Shopee e do Mercado Livre que a gente confere antes de postar.</h1>
+  <p class="sub">Nota, vendas e preço olhados antes de ir pro canal. Quando o preço depende de cupom, o post avisa.</p>
 
   <a class="entrar" id="entrar" href="https://t.me/doisealemofertas">Entrar no canal</a>
   <p class="passo">Vai abrir o Telegram. Lá, toque em <b>Entrar</b> (ou <b>Join</b>).</p>
-
   <div class="reserva" id="reserva">
     Não abriu? <a id="link-reserva" href="https://t.me/doisealemofertas">Toque aqui</a>.
   </div>
 
-  <ul class="lista">
-    <li><span class="ic">🔎</span><span>Ofertas e cupons de Shopee e Mercado Livre, todo dia</span></li>
-    <li><span class="ic">✅</span><span>Preço e avaliação conferidos antes de postar</span></li>
-    <li><span class="ic">🔕</span><span>De madrugada os posts chegam sem barulho</span></li>
-    <li><span class="ic">🆓</span><span>Grátis. Sai quando quiser, com um toque</span></li>
-  </ul>
+  <section class="exemplo" aria-labelledby="titulo-exemplo">
+    <h2 id="titulo-exemplo">É assim que chega no seu Telegram</h2>
+    <div class="bolha" role="img" aria-label="Exemplo de post do canal: jogo de lençol a partir de 25 reais e 99 centavos, 59% de desconto, nota 4,9 e 1.664 vendidos, postado às 10:07">
+      <p>🔥 Jogo de Lençol Solteiro 2 Pç Casal 3 Pç Queen 400 fios Ponto Palito</p>
+      <div class="espaco"></div>
+      <p>✅ <span class="preco">a partir de R$ 25,99</span> (59% OFF)</p>
+      <p>⭐ 4,9 · 1.664 vendidos</p>
+      <div class="espaco"></div>
+      <p>🏷 Resgate os cupons do dia: <span class="link">s.shopee.com.br/…</span></p>
+      <div class="espaco"></div>
+      <p>🛒 <span class="link">s.shopee.com.br/…</span></p>
+      <div class="espaco"></div>
+      <p>Publicidade · link de afiliado</p>
+      <p class="rodape"><span class="hora">10:07</span></p>
+    </div>
+    <p class="nota-hora">O preço é o desse horário. Oferta boa costuma acabar rápido.</p>
+    <p class="legenda-exemplo">Post real do canal, de 16/12/2026. O preço de hoje pode ser outro.</p>
+  </section>
 
-  <div class="secundario">
-    <a href="https://t.me/s/doisealemofertas">Ver as ofertas antes de entrar</a><br>
-    <a href="https://telegram.org/apps">Ainda não tem Telegram? Baixe grátis</a>
-  </div>
+  <section class="confere" aria-labelledby="titulo-confere">
+    <h2 id="titulo-confere">O que a gente olha antes de postar</h2>
+    <dl>
+      <dt>Se o anúncio vende</dt>
+      <dd>Anúncio sem venda ou com nota baixa fica de fora.</dd>
+      <dt>Se o preço depende de cupom</dt>
+      <dd>Aí o post diz "com cupom" e mostra quanto fica sem ele.</dd>
+      <dt>Se o link é nosso</dt>
+      <dd>Todo link é gerado no nosso cadastro de afiliado, na própria loja. Nada de link de outro canal.</dd>
+    </dl>
+  </section>
+
+  <ol class="passos" aria-label="Como entrar">
+    <li><span>Toque em <b>Entrar no canal</b>.</span></li>
+    <li><span>No Telegram, toque em <b>Entrar</b>.<small>Se ainda não tem Telegram, <a href="https://telegram.org/apps">baixe grátis aqui</a>.</small></span></li>
+    <li><span>Quer ser avisado na hora? Toque no <b>sino</b> do canal.<small>De madrugada os posts chegam sem barulho.</small></span></li>
+  </ol>
+
+  <section class="duvidas" aria-labelledby="titulo-duvidas">
+    <h2 id="titulo-duvidas">Dúvidas</h2>
+    <details>
+      <summary>Custa alguma coisa?</summary>
+      <p>Não. O canal é grátis e você sai quando quiser, com um toque.</p>
+    </details>
+    <details>
+      <summary>Como vocês ganham com isso?</summary>
+      <p>Alguns links são de afiliado: se você comprar por eles, a loja nos paga uma comissão. O preço pra você é o mesmo.</p>
+    </details>
+    <details>
+      <summary>Vocês vendem alguma coisa?</summary>
+      <p>Não. A compra é sempre na loja (Shopee ou Mercado Livre), com a garantia dela. A gente nunca pede Pix, senha, código de verificação nem pagamento de "grupo VIP".</p>
+    </details>
+  </section>
+
+  <p class="mais">
+    <a href="https://t.me/s/doisealemofertas">Ver as últimas ofertas antes de entrar</a>
+  </p>
 
   <footer>
-    Alguns links do canal são de afiliado: se você comprar por eles, podemos receber uma comissão, sem custo extra para você.
+    Dois e Além Ofertas. Alguns links do canal são de afiliado: se você comprar por eles, podemos receber uma comissão, sem custo extra para você.
   </footer>
 </main>
+
+<div class="fixo" id="fixo" aria-hidden="true">
+  <a class="entrar" id="entrar-fixo" href="https://t.me/doisealemofertas" tabindex="-1">Entrar no canal</a>
+</div>
 
 <script>
   // Nome da origem (?o=...) -> código do link de convite do Telegram (a parte depois de "t.me/+").
@@ -175,20 +382,33 @@
   var linkWeb = codigo ? "https://t.me/+" + codigo : "https://t.me/doisealemofertas";
   var linkApp = codigo ? "tg://join?invite=" + codigo : "tg://resolve?domain=doisealemofertas";
 
-  var botao = document.getElementById("entrar");
   var reserva = document.getElementById("reserva");
   document.getElementById("link-reserva").href = linkWeb;
 
-  // O botão tenta abrir o app direto (tg://). Se em 1,5 s a página continuar na tela,
+  // Os dois botões tentam abrir o app direto (tg://). Se em 1,5 s a página continuar na tela,
   // o app não abriu: destaca o link de reserva (t.me), que funciona em qualquer navegador.
-  botao.href = linkApp;
-  botao.addEventListener("click", function () {
-    setTimeout(function () {
-      if (document.visibilityState === "visible") {
-        reserva.classList.add("destaque");
-      }
-    }, 1500);
+  ["entrar", "entrar-fixo"].forEach(function (id) {
+    var botao = document.getElementById(id);
+    botao.href = linkApp;
+    botao.addEventListener("click", function () {
+      setTimeout(function () {
+        if (document.visibilityState === "visible") {
+          reserva.classList.add("destaque");
+        }
+      }, 1500);
+    });
   });
+
+  // Botão preso embaixo: aparece quando o botão principal sai da tela.
+  var fixo = document.getElementById("fixo");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (itens) {
+      var some = !itens[0].isIntersecting && itens[0].boundingClientRect.top < 0;
+      fixo.classList.toggle("aparece", some);
+      fixo.setAttribute("aria-hidden", some ? "false" : "true");
+      document.getElementById("entrar-fixo").tabIndex = some ? 0 : -1;
+    }).observe(document.getElementById("entrar"));
+  }
 </script>
 </body>
 </html>
