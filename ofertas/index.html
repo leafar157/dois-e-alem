@@ -303,6 +303,7 @@
   <p class="passo">Vai abrir o Telegram. Lá, toque em <b>Entrar</b> (ou <b>Join</b>).</p>
   <div class="reserva" id="reserva">
     Não abriu? <a id="link-reserva" href="https://t.me/doisealemofertas">Toque aqui</a>.
+    <span id="dica-app" hidden><br>Se ainda não abrir, toque nos <b>três pontinhos</b> lá em cima e em <b>Abrir no navegador</b>.</span>
   </div>
 
   <section class="exemplo" aria-labelledby="titulo-exemplo">
@@ -384,6 +385,12 @@
 
   var reserva = document.getElementById("reserva");
   document.getElementById("link-reserva").href = linkWeb;
+
+  // Navegador de dentro do Instagram/Facebook (de onde vem quem clica no anúncio) às vezes não deixa abrir
+  // outro app. Só nele aparece a dica de abrir no navegador do celular.
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) {
+    document.getElementById("dica-app").hidden = false;
+  }
 
   // Os dois botões tentam abrir o app direto (tg://). Se em 1,5 s a página continuar na tela,
   // o app não abriu: destaca o link de reserva (t.me), que funciona em qualquer navegador.
